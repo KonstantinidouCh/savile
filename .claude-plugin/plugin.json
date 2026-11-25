@@ -2,5 +2,7 @@
   "name": "savile",
   "version": "0.1.0",
   "description": "Build React + TypeScript + Tailwind frontends that are structured correctly and do not look AI-generated: one token file, one shared component per concept, feature folders, deliberate design. Commands: init, brand, audit, screen, component, critique.",
-  "keywords": ["react", "typescript", "tailwind", "design-system", "frontend", "ui", "ux"]
+  "homepage": "https://github.com/KonstantinidouCh/savile",
+  "repository": "https://github.com/KonstantinidouCh/savile",
+  "keywords":["react", "typescript", "tailwind", "design-system", "frontend", "ui", "ux"]
 }

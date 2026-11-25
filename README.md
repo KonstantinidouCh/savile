@@ -30,18 +30,27 @@ You need [Claude Code](https://code.claude.com) and Node 18 or newer.
 **As a plugin (recommended).** This repo is its own plugin marketplace, so it installs in two commands. In Claude Code:
 
 ```text
-/plugin marketplace add https://<gitlab-host>/<group>/savile.git
+/plugin marketplace add KonstantinidouCh/savile
 /plugin install savile@savile
 ```
 
-Or from a terminal: `claude plugin marketplace add <same URL>`, then `claude plugin install savile@savile`.
+Or from a terminal:
 
-- Use the full `https://…` (or `git@<gitlab-host>:<group>/savile.git`) URL. A bare `host/group/repo` is read as a GitHub shorthand.
-- The repo is private, so your git credentials must work without a prompt (the same ones you use to clone it).
+```bash
+claude plugin marketplace add KonstantinidouCh/savile
+claude plugin install savile@savile
+```
+
+- `KonstantinidouCh/savile` is the GitHub shorthand for `https://github.com/KonstantinidouCh/savile`; the full URL works too.
 - Add `--scope project` to the install to record it in a project's `.claude/settings.json`, so the whole team gets it for that project.
 - Update with `claude plugin marketplace update savile`.
 
-**By copying the folder.** Copy `skills/savile/` into `~/.claude/skills/` (all your projects) or a project's `.claude/skills/` (that project only). To update, pull and copy again.
+**By copying the folder.** Clone the repo and copy `skills/savile/` into `~/.claude/skills/` (all your projects) or a project's `.claude/skills/` (that project only). To update, pull and copy again.
+
+```bash
+git clone https://github.com/KonstantinidouCh/savile.git
+cp -r savile/skills/savile ~/.claude/skills/
+```
 
 **Check it worked:** type `/savile` in Claude Code. You should see it in the command list.
 
@@ -255,7 +264,9 @@ node <skill>/scripts/contrast.mjs src/shared/theme/theme.css   # WCAG check of t
 
 `<skill>` is `skills/savile` in a clone of this repo. When installed as a plugin, the files are under `~/.claude/plugins/`.
 
-`audit.mjs` exits with code 1 when it finds an error, so it can block a merge. A GitLab CI job:
+`audit.mjs` exits with code 1 when it finds an error, so it can block a merge. The repo is public, so CI can clone it without a token.
+
+GitLab CI (`.gitlab-ci.yml`):
 
 ```yaml
 ui-rules:
@@ -263,13 +274,31 @@ ui-rules:
   stage: test
   before_script:
     - apk add --no-cache git
-    - git clone --depth 1 "https://gitlab-ci-token:${CI_JOB_TOKEN}@<gitlab-host>/<group>/savile.git" /tmp/savile
+    - git clone --depth 1 https://github.com/KonstantinidouCh/savile.git /tmp/savile
   script:
     - node /tmp/savile/skills/savile/scripts/audit.mjs src
     - node /tmp/savile/skills/savile/scripts/contrast.mjs src/shared/theme/theme.css
 ```
 
-(The project needs permission to clone `savile` with the job token: Settings → CI/CD → Job token permissions on the `savile` project.)
+GitHub Actions (`.github/workflows/ui-rules.yml`):
+
+```yaml
+name: UI rules
+on: [pull_request]
+jobs:
+  ui-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: KonstantinidouCh/savile
+          path: .savile
+      - run: node .savile/skills/savile/scripts/audit.mjs src
+      - run: node .savile/skills/savile/scripts/contrast.mjs src/shared/theme/theme.css
+```
+
+Both always use the latest rules on `main`. Once releases are tagged, pin one with `--branch v0.1.0` (GitLab) or `ref: v0.1.0` (Actions) so a new rule cannot fail your pipeline unannounced.
 
 When a rule genuinely does not apply to one line, opt out *with a reason*. An opt-out without a reason is itself reported:
 
