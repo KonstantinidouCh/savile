@@ -19,10 +19,13 @@ const TONE_CLASS: Record<StatusTone, string> = {
 
 export function StatusBadge({ status }: { status: string | null | undefined }) {
   const look = statusAppearance(status);
+  // align-middle: an inline-flex box sits on its first child's baseline, and the
+  // live dot and the SVG glyphs have different ones, so table rows came out
+  // 2px taller or shorter depending on the status.
   return (
     <span
       title={look.tooltip}
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-button border px-2.5 py-0.5 text-xs font-medium ${TONE_CLASS[look.tone]}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-button border px-2.5 py-0.5 align-middle text-xs font-medium ${TONE_CLASS[look.tone]}`}
     >
       <Glyph glyph={look.glyph} />
       {look.label}

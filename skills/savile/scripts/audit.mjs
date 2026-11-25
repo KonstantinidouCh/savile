@@ -148,7 +148,7 @@ const RULES = [
     severity: "warning",
     message: "`any` → a real type, or a comment saying why it cannot be typed",
     applies: (f) => /\.tsx?$/.test(f),
-    line: /:\s*any\b|\bas\s+any\b|<any>/,
+    line: /:\s*any\b|\bas\s+any\b|<any\b|\bany\[\]/,
   },
   {
     id: "calc-viewport",

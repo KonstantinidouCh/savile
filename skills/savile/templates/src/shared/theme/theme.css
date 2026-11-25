@@ -12,9 +12,13 @@
    from ./tokens.ts, which points at these variables.
 
    Values are hex so scripts/contrast.mjs can check them. Why each value was
-   chosen is recorded in DESIGN.md. */
+   chosen is recorded in DESIGN.md.
 
-@theme {
+   `static`: Tailwind otherwise emits only the variables some class uses, and
+   tokens.ts reads them at runtime — a role no class happened to use yet came
+   out as an empty colour. */
+
+@theme static {
   /* ── Colour roles ─────────────────────────────────────────────────────── */
   --color-*: initial;
   --color-white: #ffffff;

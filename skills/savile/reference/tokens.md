@@ -18,6 +18,8 @@ Starter file: [../templates/src/shared/theme/theme.css](../templates/src/shared/
 
 The theme starts with `--color-*: initial;` and `--text-*: initial;`. That deletes Tailwind's palette (`blue-500`, `slate-200`…) and its type scale (`text-3xl`…). The only colours and sizes that exist are the project's. A developer, or an agent, cannot reach for `text-gray-500` because it does not compile into anything.
 
+The block is `@theme static`, not plain `@theme`. Plain `@theme` emits only the CSS variables some class uses, so a role no class has used yet (say `warning-inverse`) has no variable, and `color.warningInverse` in code silently resolves to nothing.
+
 Do not write arbitrary values to get around it: `bg-[#f5f5f5]`, `text-[13px]`, `shadow-[0_2px_8px_rgba(…)]`. The audit script flags them. Arbitrary values are acceptable for layout only (`grid-cols-[240px_1fr]`, `max-w-[72ch]`, `z-[500]`).
 
 ## Colour roles
