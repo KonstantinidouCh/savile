@@ -1,0 +1,248 @@
+/* ─── Component classes — the shared visual primitives ───────────────────────
+   The few treatments several components build on: the card, the buttons, the
+   input, the hover, the table header, scrollbars and motion. Screens do not
+   use these classes directly; they use the components in shared/components/,
+   which do. The exception is an element that cannot be a component, such as a
+   router <Link> that must look like a button.
+
+   Everything here reads the theme. A brand whose shape language differs (square
+   buttons, bordered cards) changes this file and theme.css, and nothing else. */
+
+@layer base {
+  /* Tailwind v4 draws a bare `border` in currentColor; a divider in ink reads
+     as heavy. Default every border to the line colour instead. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  /* One focus ring for everything keyboard-reachable. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 20%, transparent);
+  }
+}
+
+@layer components {
+  /* ── The one card ───────────────────────────────────────────────────────
+     Surface on page, card radius, no border, no shadow. Plain declarations
+     rather than @apply, because the "lift" rule below names .ui-card. */
+  .ui-card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+  }
+
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────
+   Declared with @utility (not as plain classes) so they can build on each other
+   with @apply, which Tailwind v4 allows only for utilities.
+   primary   solid brand — the one main action of a view or dialog
+   secondary raised with an ink outline — every other action
+   danger    solid danger — destructive confirmations only
+   ghost     text only — low-emphasis toolbar actions
+   The transparent border on the base keeps every variant the same height. */
+@utility ui-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-button border border-transparent
+    px-4 py-1.5 text-sm font-semibold whitespace-nowrap select-none
+    transition-[color,background-color,border-color,transform] duration-150
+    active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100;
+}
+@utility ui-btn-sm {
+  @apply px-3 py-1 text-xs;
+}
+@utility ui-btn-primary {
+  @apply ui-btn bg-brand text-on-brand enabled:hover:bg-brand/90;
+}
+@utility ui-btn-secondary {
+  @apply ui-btn border-ink bg-raised text-ink enabled:hover:bg-line/60 enabled:hover:text-brand;
+}
+@utility ui-btn-danger {
+  @apply ui-btn bg-danger text-white enabled:hover:bg-danger/90;
+}
+@utility ui-btn-ghost {
+  @apply ui-btn text-ink enabled:hover:bg-line/60 enabled:hover:text-brand;
+}
+
+/* A round, outlined button holding only an icon. */
+@utility ui-icon-btn {
+  @apply inline-flex shrink-0 items-center justify-center rounded-full border border-ink bg-raised
+    text-ink transition-colors duration-150 enabled:hover:bg-line/60 enabled:hover:text-brand
+    disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+/* ── Text inputs, textareas, select triggers ─────────────────────────────── */
+@utility ui-input {
+  @apply w-full rounded-control border border-line bg-raised px-3 py-2 text-sm text-ink
+    outline-none transition-colors duration-150 placeholder:text-muted
+    focus:border-brand focus:ring-2 focus:ring-brand/20
+    disabled:cursor-not-allowed disabled:opacity-60;
+
+  /* Invalid: a danger border that stays danger while focused. */
+  &[aria-invalid="true"] {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+}
+/* Read-only: the dashed border and the cursor carry the signal, because a
+   slightly different grey alone goes unnoticed. Applied after ui-input. */
+@utility ui-input-readonly {
+  @apply cursor-not-allowed border-dashed text-ink-soft focus:border-line focus:ring-0;
+}
+
+@layer components {
+  /* Table header cell background: the card's colour, so the sticky header
+     covers the rows scrolling beneath it. A named class, so the "lift" rule
+     below does not turn it raised. */
+  .ui-th {
+    background-color: var(--color-surface);
+  }
+}
+
+/* ── Hover, app-wide ─────────────────────────────────────────────────────
+   The item keeps its backdrop; its ink text and line icons (currentColor)
+   turn brand. On every hoverable row, nav item, menu option and inactive chip.
+   Never on a selected state, which keeps its own colours. */
+.ui-hover {
+  transition-property: color, background-color;
+  transition-duration: 150ms;
+}
+.ui-hover:hover,
+.ui-hover:hover .text-ink {
+  color: var(--color-brand);
+}
+
+/* ── Surface on surface is invisible ─────────────────────────────────────
+   Anything painted bg-surface inside a card is lifted to raised, the way a
+   white chip sits on a grey card. One rule instead of every nested element
+   knowing whether it is on a card. */
+.ui-card .bg-surface,
+.ui-card .hover\:bg-surface:hover {
+  background-color: var(--color-raised);
+}
+/* …but a raised panel inside a card (a dropdown, a nested white box) is a
+   light ground again, where surface is visible and must stay surface. */
+.ui-card .bg-raised .bg-surface,
+.ui-card .bg-raised .hover\:bg-surface:hover {
+  background-color: var(--color-surface);
+}
+
+/* ── Scrollbars: thin and neutral, never brand ───────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.2) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(0 0 0 / 0.2);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(0 0 0 / 0.36);
+  background-clip: padding-box;
+}
+
+/* ── Motion: short, ease-out, functional ────────────────────────────────── */
+@keyframes savile-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes savile-fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes savile-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes savile-slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes savile-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes savile-pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes savile-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+@keyframes savile-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Fade only — for fit screens and anything filling a scroll container exactly
+   (a transform animation leaves its offset in the scroll height). */
+.animate-fade-in { animation: savile-fade-in 200ms ease-out both; }
+/* Fade and rise — for pages. */
+.animate-fade-in-up { animation: savile-fade-in-up 200ms ease-out both; }
+/* Modals, dropdowns, popovers opening. */
+.animate-scale-in { animation: savile-scale-in 150ms ease-out both; }
+/* Toasts entering. */
+.animate-slide-in-right { animation: savile-slide-in-right 200ms ease-out both; }
+.animate-fade-out { animation: savile-fade-out 150ms ease-in both; }
+/* The live dot of an in-progress status. */
+.animate-pulse-dot { animation: savile-pulse-dot 2s ease-in-out infinite; }
+/* A field that failed validation on submit. */
+.animate-shake { animation: savile-shake 250ms ease-out; }
+
+.skeleton {
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-line) 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: savile-shimmer 1.5s ease-in-out infinite;
+}
+/* On a card a surface shimmer is invisible: shimmer raised there. */
+.ui-card .skeleton {
+  background-image: linear-gradient(90deg, var(--color-raised) 25%, var(--color-line) 50%, var(--color-raised) 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-fade-in-up,
+  .animate-scale-in,
+  .animate-slide-in-right,
+  .animate-fade-out,
+  .animate-pulse-dot,
+  .animate-shake,
+  .skeleton {
+    animation: none !important;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0ms !important;
+  }
+}

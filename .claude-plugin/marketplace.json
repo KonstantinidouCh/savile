@@ -1,0 +1,12 @@
+{
+  "name": "savile",
+  "description": "The team's way of building React frontends, as a Claude Code skill.",
+  "owner": { "name": "Savile maintainers" },
+  "plugins": [
+    {
+      "name": "savile",
+      "source": "./",
+      "description": "One token file, one shared component per concept, feature folders, and a UI that does not look AI-generated. Commands: init, brand, audit, screen, component, critique."
+    }
+  ]
+}

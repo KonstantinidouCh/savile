@@ -1,0 +1,97 @@
+/* ─── Theme — the one definition of every visual token ───────────────────────
+   Colours, type sizes, fonts, radii, shadows: defined here and nowhere else.
+   Change a value here and the whole app follows; no component or screen file
+   needs to be touched.
+
+   Tailwind's own palette and type scale are removed (`initial`), so classes such
+   as bg-blue-500 or text-3xl do not exist and cannot creep back in. The only
+   colours are the roles below; a tint is a role at an opacity (bg-brand/10),
+   never a new key.
+
+   Code that needs a value (an inline style, an SVG, a chart) imports `color`
+   from ./tokens.ts, which points at these variables.
+
+   Values are hex so scripts/contrast.mjs can check them. Why each value was
+   chosen is recorded in DESIGN.md. */
+
+@theme {
+  /* ── Colour roles ─────────────────────────────────────────────────────── */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Primary action, active / selected / current, focus, links, hover text. */
+  --color-brand: #0f6e5b;
+  /* Text and icons on a brand fill. */
+  --color-on-brand: #ffffff;
+
+  /* Primary text, headings, line icons, secondary button outline. */
+  --color-ink: #161616;
+  /* Secondary text and icons, table headers. */
+  --color-ink-soft: #5b5f62;
+  /* Placeholders, empty-value dashes, skipped states. */
+  --color-muted: #8f9396;
+  /* Borders, dividers, disabled controls. */
+  --color-line: #dcdcda;
+
+  /* The page. */
+  --color-page: #ffffff;
+  /* Cards and grouped sections on the page. */
+  --color-surface: #f2f2f0;
+  /* Controls and boxes that sit on a card. */
+  --color-raised: #ffffff;
+
+  /* Functional colours: standard (on light grounds) and inverse (on dark or
+     saturated grounds, e.g. a dark toast). */
+  --color-danger: #c4291c;
+  --color-danger-inverse: #ff6a5c;
+  --color-warning: #9a4b00;
+  --color-warning-inverse: #ffa04d;
+  --color-success: #1a7445;
+  --color-success-inverse: #3fcf86;
+
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+  --font-*: initial;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Six sizes and no others. */
+  --text-*: initial;
+  --text-xs: 0.8125rem;             /* 13px — captions, meta, table headers, badges */
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;             /* 15px — body, controls, table cells */
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem;           /* 17px — emphasised body, card titles */
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.375rem;              /* 22px — section headings */
+  --text-lg--line-height: 1.875rem;
+  --text-xl: 1.625rem;              /* 26px — page headings */
+  --text-xl--line-height: 2.125rem;
+  --text-2xl: 2.125rem;             /* 34px — key figures */
+  --text-2xl--line-height: 2.625rem;
+
+  /* ── Shape ────────────────────────────────────────────────────────────── */
+  /* A brand's shape language lives here. Soft: 12 / 16 / 24 / pill.
+     Sharp: 4 / 6 / 8 / 6px. */
+  --radius-control: 0.75rem;  /* inputs, select triggers */
+  --radius-panel: 1rem;       /* dropdown panels, popovers, boxes nested in a card */
+  --radius-card: 1.5rem;      /* cards, modals */
+  --radius-button: 9999px;    /* buttons, chips, badges */
+
+  /* Shadows mean "floating above". Neutral, never brand-coloured. */
+  --shadow-hover: 0 4px 20px rgb(0 0 0 / 0.08);
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.1);
+  --shadow-modal: 0 16px 48px rgb(0 0 0 / 0.18);
+}
+
+/* Brand font, when there is one: one block per weight actually used, files in
+   public/fonts/, then put the family first in --font-sans above.
+
+@font-face {
+  font-family: "Brand Sans";
+  src: url("/fonts/BrandSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
