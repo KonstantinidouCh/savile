@@ -1,0 +1,59 @@
+skills/savile/templates/DESIGN.md
+  s_258801e6e57918::t_c29d003746aa4a 1-117
+skills/savile/SKILL.md
+  s_258801e6e57918::t_7a22436f5b3e70 1-71
+skills/savile/templates/src/features/style-guide/components/DataSection.tsx
+  s_258801e6e57918::t_927a55b7014769 1-105
+skills/savile/scripts/contrast.mjs
+  s_258801e6e57918::t_62f2782bfb1f82 1-90
+README.md
+  s_258801e6e57918::t_02cfbebd560ee4 1-124
+skills/savile/templates/src/shared/components/Modal.tsx
+  s_258801e6e57918::t_ba53d810f03f2f 1-110
+skills/savile/scripts/audit.mjs
+  s_258801e6e57918::t_d6f38d50d74579 1-303
+skills/savile/templates/src/features/style-guide/components/GuideSection.tsx
+  s_258801e6e57918::t_cc50a114f0b9a8 1-12
+skills/savile/templates/src/api/client.ts
+  s_db19c81a8b59b7::t_47b056c612de41 1-100
+skills/savile/reference/commands/init.md
+  s_258801e6e57918::t_018c511804c2d5 1-87
+skills/savile/templates/src/features/style-guide/components/ControlsSection.tsx
+  s_258801e6e57918::t_b81503dd436012 1-106
+.claude-plugin/plugin.json
+  s_258801e6e57918::t_1d07b13d3f5656 1-6
+skills/savile/templates/src/features/style-guide/components/TokenSection.tsx
+  s_258801e6e57918::t_7ab64d359bb8ed 1-68
+skills/savile/templates/src/features/style-guide/StyleGuideScreen.tsx
+  s_258801e6e57918::t_46aadb455594fe 1-26
+skills/savile/reference/commands/audit.md
+  s_258801e6e57918::t_298af6550083f8 1-48
+skills/savile/templates/src/shared/theme/components.css
+  s_258801e6e57918::t_0d774e273e2f44 1-248
+.claude-plugin/marketplace.json
+  s_258801e6e57918::t_bcd99fbbe97a6d 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "882878f200dcd69678ac9db62872a7d51a0f5c41",
+  "prompts": {},
+  "sessions": {
+    "s_258801e6e57918": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "61b66c6b-b854-45f4-afd4-093d909c5e5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Christina Konstantinidou <Christina.KONSTANTINIDOU@netcompany.com>"
+    },
+    "s_db19c81a8b59b7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dedebb58bffefSdX6eJjp15e0y",
+        "model": "qwen3-6-coder-gefion"
+      },
+      "human_author": "Christina Konstantinidou <Christina.KONSTANTINIDOU@netcompany.com>"
+    }
+  }
+}
