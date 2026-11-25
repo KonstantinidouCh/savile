@@ -1,0 +1,22 @@
+README.md
+  h_3931efffbdee45 3,5,7,9,11-24,28,30,37,39-154,157,159,161,163-170,172-174,176-177,179-192,194,196,198-203,205,207,210-211,214,216-222,224-247,250-278,281-291,293,297,299,304,308,310,312,316,320,322-328
+skills/savile/reference/tokens.md
+  h_3931efffbdee45 21-22
+skills/savile/scripts/audit.mjs
+  h_3931efffbdee45 151
+skills/savile/templates/src/shared/components/StatusBadge.tsx
+  h_3931efffbdee45 22-24,28
+skills/savile/templates/src/shared/theme/theme.css
+  h_3931efffbdee45 15,17-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c0f4b328bce82e5509fc85e8d8b25a2c43501a47",
+  "prompts": {},
+  "humans": {
+    "h_3931efffbdee45": {
+      "author": "Christina Konstantinidou <k_christina@hotmail.gr>"
+    }
+  }
+}
