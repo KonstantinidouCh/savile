@@ -1,0 +1,55 @@
+.claude-plugin/marketplace.json
+  s_258801e6e57918::t_8dbb4cddf13124 1-12
+.claude-plugin/plugin.json
+  s_258801e6e57918::t_6779649f38f8e0 1-6
+skills/savile/SKILL.md
+  s_258801e6e57918::t_c2bd9ae8549c6b 1-71
+skills/savile/reference/commands/audit.md
+  s_258801e6e57918::t_4c03a015063ccb 1-48
+skills/savile/reference/commands/init.md
+  s_258801e6e57918::t_5ee0955c14d87e 1-87
+skills/savile/scripts/contrast.mjs
+  s_258801e6e57918::t_37d8d4cbf478f6 1-90
+skills/savile/templates/DESIGN.md
+  s_258801e6e57918::t_244e1f367f3f2d 1-117
+skills/savile/templates/src/api/client.ts
+  s_db19c81a8b59b7::t_32a7d96ece04a1 1-100
+skills/savile/templates/src/features/style-guide/StyleGuideScreen.tsx
+  s_258801e6e57918::t_133e866ba6a75f 1-26
+skills/savile/templates/src/features/style-guide/components/ControlsSection.tsx
+  s_258801e6e57918::t_e228d05bf013f5 1-106
+skills/savile/templates/src/features/style-guide/components/DataSection.tsx
+  s_258801e6e57918::t_0e92e2558886cf 1-105
+skills/savile/templates/src/features/style-guide/components/GuideSection.tsx
+  s_258801e6e57918::t_bc0ca0064a4f0a 1-12
+skills/savile/templates/src/features/style-guide/components/TokenSection.tsx
+  s_258801e6e57918::t_c47c39890ea398 1-68
+skills/savile/templates/src/shared/components/Modal.tsx
+  s_258801e6e57918::t_d0277fd9886c3e 1-110
+skills/savile/templates/src/shared/theme/components.css
+  s_258801e6e57918::t_14cd2a52fd7faf 1-248
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "434907019f06597fa8dc0dd8909c45391ba2e4cc",
+  "prompts": {},
+  "sessions": {
+    "s_258801e6e57918": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "61b66c6b-b854-45f4-afd4-093d909c5e5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Christina Konstantinidou <k_christina@hotmail.gr>"
+    },
+    "s_db19c81a8b59b7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dedebb58bffefSdX6eJjp15e0y",
+        "model": "qwen3-6-coder-gefion"
+      },
+      "human_author": "Christina Konstantinidou <k_christina@hotmail.gr>"
+    }
+  }
+}
