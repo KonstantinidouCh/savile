@@ -1,0 +1,16 @@
+.claude-plugin/plugin.json
+  h_3931efffbdee45 5-7
+README.md
+  h_3931efffbdee45 33,37,39-44,48-53,267-269,277,283-301
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a2aba097f593221624de073041ac53ee2ed475c4",
+  "prompts": {},
+  "humans": {
+    "h_3931efffbdee45": {
+      "author": "Christina Konstantinidou <k_christina@hotmail.gr>"
+    }
+  }
+}
